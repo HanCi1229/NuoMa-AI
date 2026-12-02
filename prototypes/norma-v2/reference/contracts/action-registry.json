@@ -1,0 +1,625 @@
+{
+  "version": "2.0",
+  "actions": {
+    "layout.move": {
+      "target": "component",
+      "risk": "R1",
+      "params": {
+        "rect": "Rect"
+      },
+      "receipt": "actualRect",
+      "capability": "layout.move",
+      "authorization": "explicit_or_preapproved"
+    },
+    "layout.resize": {
+      "target": "component",
+      "risk": "R1",
+      "params": {
+        "rect": "Rect"
+      },
+      "receipt": "actualRect",
+      "capability": "layout.resize",
+      "authorization": "explicit_or_preapproved"
+    },
+    "layout.pin": {
+      "target": "component",
+      "risk": "R1",
+      "params": {
+        "pinned": "boolean"
+      },
+      "receipt": "pinned",
+      "capability": "layout.pin",
+      "authorization": "explicit_or_preapproved"
+    },
+    "layout.variant": {
+      "target": "component",
+      "risk": "R1",
+      "params": {
+        "variant": "Variant"
+      },
+      "receipt": "variant",
+      "capability": "layout.variant",
+      "authorization": "explicit_or_preapproved"
+    },
+    "layout.dismiss": {
+      "target": "component",
+      "risk": "R1",
+      "params": {},
+      "receipt": "visible",
+      "capability": "layout.dismiss",
+      "authorization": "explicit_or_preapproved"
+    },
+    "layout.restore": {
+      "target": "context",
+      "risk": "R1",
+      "params": {
+        "snapshotId": "string"
+      },
+      "receipt": "actualRects, missingRefs",
+      "capability": "layout.restore",
+      "authorization": "explicit_or_preapproved"
+    },
+    "context.save": {
+      "target": "context",
+      "risk": "R1",
+      "params": {},
+      "receipt": "snapshotId",
+      "capability": "context.save",
+      "authorization": "explicit_or_preapproved"
+    },
+    "context.restore": {
+      "target": "context",
+      "risk": "R1",
+      "params": {
+        "snapshotId": "string"
+      },
+      "receipt": "restoredRefs, missingRefs",
+      "capability": "context.restore",
+      "authorization": "explicit_or_preapproved"
+    },
+    "context.switch": {
+      "target": "context",
+      "risk": "R1",
+      "params": {
+        "scene": "Scene",
+        "focusId": "string|null"
+      },
+      "receipt": "actualContext",
+      "capability": "context.switch",
+      "authorization": "explicit_or_preapproved"
+    },
+    "agent.submit": {
+      "target": "context",
+      "risk": "R1",
+      "params": {
+        "text": "string",
+        "resourceIds": "string[]",
+        "scope": "global"
+      },
+      "receipt": "runId",
+      "capability": "agent.submit",
+      "authorization": "explicit_or_preapproved",
+      "note": "仅诺玛全局对话/控制意图；不提交专业任务给诺玛。外部应用的操作逐项独立授权。"
+    },
+    "agent.stop": {
+      "target": "run",
+      "risk": "R1",
+      "params": {},
+      "receipt": "runStatus",
+      "capability": "agent.stop",
+      "authorization": "explicit_or_preapproved"
+    },
+    "agent.clarify": {
+      "target": "context",
+      "risk": "R0",
+      "params": {
+        "choiceId": "string"
+      },
+      "receipt": "selection",
+      "capability": "agent.clarify",
+      "authorization": "scope"
+    },
+    "file.search": {
+      "target": "directory",
+      "risk": "R0",
+      "params": {
+        "query": "string",
+        "scopeId": "string"
+      },
+      "receipt": "resourceRefs",
+      "capability": "file.search",
+      "authorization": "scope"
+    },
+    "file.preview": {
+      "target": "resource",
+      "risk": "R0",
+      "params": {},
+      "receipt": "previewRef",
+      "capability": "file.preview",
+      "authorization": "scope"
+    },
+    "file.open": {
+      "target": "resource",
+      "risk": "R1",
+      "params": {},
+      "receipt": "windowRef",
+      "capability": "file.open",
+      "authorization": "explicit_or_preapproved"
+    },
+    "resource.reference": {
+      "target": "context",
+      "risk": "R1",
+      "params": {
+        "resourceId": "string"
+      },
+      "receipt": "referenceId",
+      "capability": "resource.reference",
+      "authorization": "explicit_or_preapproved",
+      "note": "仅登记本地引用，不上传或投放第三方；投放使用 app.handoffResource。"
+    },
+    "resource.unreference": {
+      "target": "context",
+      "risk": "R1",
+      "params": {
+        "referenceId": "string"
+      },
+      "receipt": "removedReferenceId",
+      "capability": "resource.unreference",
+      "authorization": "explicit_or_preapproved"
+    },
+    "resource.pin": {
+      "target": "resource",
+      "risk": "R1",
+      "params": {
+        "pinned": "boolean"
+      },
+      "receipt": "pinned",
+      "capability": "resource.pin",
+      "authorization": "explicit_or_preapproved"
+    },
+    "artifact.save": {
+      "target": "resource",
+      "risk": "R2",
+      "params": {
+        "destination": "string",
+        "overwrite": "boolean"
+      },
+      "receipt": "fileRef, actualPath, version",
+      "capability": "artifact.save",
+      "authorization": "per_action_confirmation",
+      "approvalBinding": "actionId + actionType + target + contextId + canonical params SHA-256 + scope + expiry; one use; trusted issuer"
+    },
+    "media.play": {
+      "target": "mediaSession",
+      "risk": "R1",
+      "params": {
+        "resourceId": "string|null"
+      },
+      "receipt": "actualPlayback",
+      "capability": "media.play",
+      "authorization": "explicit_or_preapproved"
+    },
+    "media.pause": {
+      "target": "mediaSession",
+      "risk": "R1",
+      "params": {},
+      "receipt": "actualPlayback",
+      "capability": "media.pause",
+      "authorization": "explicit_or_preapproved"
+    },
+    "media.skip": {
+      "target": "mediaSession",
+      "risk": "R1",
+      "params": {
+        "direction": "next|previous"
+      },
+      "receipt": "actualPlayback",
+      "capability": "media.skip",
+      "authorization": "explicit_or_preapproved"
+    },
+    "media.seek": {
+      "target": "mediaSession",
+      "risk": "R1",
+      "params": {
+        "positionMs": "integer"
+      },
+      "receipt": "actualPositionMs",
+      "capability": "media.seek",
+      "authorization": "explicit_or_preapproved"
+    },
+    "media.volume": {
+      "target": "mediaSession",
+      "risk": "R1",
+      "params": {
+        "volume": "number"
+      },
+      "receipt": "actualVolume",
+      "capability": "media.volume",
+      "authorization": "explicit_or_preapproved"
+    },
+    "media.search": {
+      "target": "mediaProvider",
+      "risk": "R0",
+      "params": {
+        "query": "string"
+      },
+      "receipt": "resourceRefs",
+      "capability": "media.search",
+      "authorization": "scope"
+    },
+    "media.favorite": {
+      "target": "mediaProvider",
+      "risk": "R2",
+      "params": {
+        "resourceId": "string",
+        "favorite": "boolean"
+      },
+      "receipt": "actualFavorite",
+      "capability": "media.favorite",
+      "authorization": "per_action_confirmation",
+      "approvalBinding": "actionId + actionType + target + contextId + canonical params SHA-256 + scope + expiry; one use; trusted issuer"
+    },
+    "media.fullscreen": {
+      "target": "component",
+      "risk": "R1",
+      "params": {
+        "enabled": "boolean"
+      },
+      "receipt": "actualWindowState",
+      "capability": "media.fullscreen",
+      "authorization": "explicit_or_preapproved"
+    },
+    "message.original": {
+      "target": "messageThread",
+      "risk": "R0",
+      "params": {
+        "messageIds": "string[]"
+      },
+      "receipt": "authorizedContentRefs",
+      "capability": "message.original",
+      "authorization": "scope"
+    },
+    "message.compose": {
+      "target": "messageThread",
+      "risk": "R0",
+      "params": {
+        "text": "string"
+      },
+      "receipt": "draftId",
+      "capability": "message.compose",
+      "authorization": "scope"
+    },
+    "message.send": {
+      "target": "messageThread",
+      "risk": "R2",
+      "params": {
+        "draftId": "string",
+        "text": "string",
+        "recipientId": "string"
+      },
+      "receipt": "providerMessageId, actualStatus",
+      "capability": "message.send",
+      "authorization": "per_action_confirmation",
+      "approvalBinding": "actionId + actionType + target + contextId + canonical params SHA-256 + scope + expiry; one use; trusted issuer"
+    },
+    "message.mute": {
+      "target": "messageThread",
+      "risk": "R1",
+      "params": {
+        "muted": "boolean"
+      },
+      "receipt": "policyState",
+      "capability": "message.mute",
+      "authorization": "explicit_or_preapproved"
+    },
+    "voice.capture": {
+      "target": "voiceSession",
+      "risk": "R1",
+      "params": {},
+      "receipt": "captureState",
+      "capability": "voice.capture",
+      "authorization": "explicit_or_preapproved"
+    },
+    "voice.stop": {
+      "target": "voiceSession",
+      "risk": "R1",
+      "params": {},
+      "receipt": "captureState",
+      "capability": "voice.stop",
+      "authorization": "explicit_or_preapproved"
+    },
+    "voice.speak": {
+      "target": "voiceSession",
+      "risk": "R1",
+      "params": {
+        "text": "string",
+        "sourceIds": "string[]"
+      },
+      "receipt": "playbackState",
+      "capability": "voice.speak",
+      "authorization": "explicit_or_preapproved"
+    },
+    "voice.mute": {
+      "target": "voiceSession",
+      "risk": "R1",
+      "params": {
+        "muted": "boolean"
+      },
+      "receipt": "policyState",
+      "capability": "voice.mute",
+      "authorization": "explicit_or_preapproved"
+    },
+    "task.details": {
+      "target": "run",
+      "risk": "R0",
+      "params": {},
+      "receipt": "eventRefs",
+      "capability": "task.details",
+      "authorization": "scope"
+    },
+    "task.pause": {
+      "target": "run",
+      "risk": "R1",
+      "params": {},
+      "receipt": "actualRunStatus",
+      "capability": "task.pause",
+      "authorization": "explicit_or_preapproved"
+    },
+    "task.resume": {
+      "target": "run",
+      "risk": "R1",
+      "params": {},
+      "receipt": "actualRunStatus",
+      "capability": "task.resume",
+      "authorization": "explicit_or_preapproved"
+    },
+    "task.cancel": {
+      "target": "run",
+      "risk": "R1",
+      "params": {},
+      "receipt": "actualRunStatus, effects",
+      "capability": "task.cancel",
+      "authorization": "explicit_or_preapproved"
+    },
+    "task.retry": {
+      "target": "run",
+      "risk": "R1",
+      "params": {},
+      "receipt": "newRunId",
+      "capability": "task.retry",
+      "authorization": "explicit_or_preapproved"
+    },
+    "web.search": {
+      "target": "webProvider",
+      "risk": "R0",
+      "params": {
+        "query": "string"
+      },
+      "receipt": "resourceRefs",
+      "capability": "web.search",
+      "authorization": "scope"
+    },
+    "web.open": {
+      "target": "resource",
+      "risk": "R1",
+      "params": {},
+      "receipt": "windowRef",
+      "capability": "web.open",
+      "authorization": "explicit_or_preapproved"
+    },
+    "calendar.view": {
+      "target": "calendar",
+      "risk": "R0",
+      "params": {
+        "date": "date"
+      },
+      "receipt": "resourceRefs",
+      "capability": "calendar.view",
+      "authorization": "scope"
+    },
+    "calendar.create": {
+      "target": "calendar",
+      "risk": "R2",
+      "params": {
+        "title": "string",
+        "start": "iso8601",
+        "end": "iso8601",
+        "attendees": "string[]"
+      },
+      "receipt": "eventId",
+      "capability": "calendar.create",
+      "authorization": "per_action_confirmation",
+      "approvalBinding": "actionId + actionType + target + contextId + canonical params SHA-256 + scope + expiry; one use; trusted issuer"
+    },
+    "clipboard.enable": {
+      "target": "setting",
+      "risk": "R2",
+      "params": {
+        "enabled": "boolean"
+      },
+      "receipt": "actualSetting",
+      "capability": "clipboard.enable",
+      "authorization": "per_action_confirmation",
+      "approvalBinding": "actionId + actionType + target + contextId + canonical params SHA-256 + scope + expiry; one use; trusted issuer"
+    },
+    "clipboard.clear": {
+      "target": "setting",
+      "risk": "R2",
+      "params": {},
+      "receipt": "actualCount",
+      "capability": "clipboard.clear",
+      "authorization": "per_action_confirmation",
+      "approvalBinding": "actionId + actionType + target + contextId + canonical params SHA-256 + scope + expiry; one use; trusted issuer"
+    },
+    "recommendation.accept": {
+      "target": "recommendation",
+      "risk": "R1",
+      "params": {
+        "resourceId": "string|null"
+      },
+      "receipt": "selectedResource",
+      "capability": "recommendation.accept",
+      "authorization": "explicit_or_preapproved",
+      "note": "Acceptance selects the recommendation; any consequential follow-up action must separately pass its gate."
+    },
+    "recommendation.dismiss": {
+      "target": "recommendation",
+      "risk": "R1",
+      "params": {
+        "permanent": "boolean"
+      },
+      "receipt": "policyState",
+      "capability": "recommendation.dismiss",
+      "authorization": "explicit_or_preapproved"
+    },
+    "app.open": {
+      "target": "application",
+      "risk": "R1",
+      "params": {
+        "appId": "string"
+      },
+      "receipt": "windowRef",
+      "capability": "app.open",
+      "authorization": "explicit_or_preapproved"
+    },
+    "permission.request": {
+      "target": "permission",
+      "risk": "R2",
+      "params": {
+        "scope": "string",
+        "purpose": "string"
+      },
+      "receipt": "approvalId",
+      "capability": "permission.request",
+      "authorization": "per_action_confirmation",
+      "approvalBinding": "actionId + actionType + target + contextId + canonical params SHA-256 + scope + expiry; one use; trusted issuer"
+    },
+    "permission.decide": {
+      "target": "approval",
+      "risk": "R1",
+      "params": {
+        "decision": "allow|deny",
+        "scope": "string"
+      },
+      "receipt": "approvalStatus",
+      "capability": "permission.decide",
+      "authorization": "explicit_or_preapproved",
+      "note": "Approval is bound to the exact action, recipient, params and scope; does not execute until validated by policy."
+    },
+    "permission.revoke": {
+      "target": "permission",
+      "risk": "R1",
+      "params": {
+        "scope": "string"
+      },
+      "receipt": "actualScope",
+      "capability": "permission.revoke",
+      "authorization": "explicit_or_preapproved"
+    },
+    "settings.update": {
+      "target": "setting",
+      "risk": "R1",
+      "params": {
+        "key": "string",
+        "value": "json"
+      },
+      "receipt": "actualSetting",
+      "capability": "settings.update",
+      "authorization": "explicit_or_preapproved"
+    },
+    "settings.pauseSensing": {
+      "target": "setting",
+      "risk": "R1",
+      "params": {
+        "paused": "boolean"
+      },
+      "receipt": "actualSetting",
+      "capability": "settings.pauseSensing",
+      "authorization": "explicit_or_preapproved"
+    },
+    "action.undo": {
+      "target": "action",
+      "risk": "R1",
+      "params": {
+        "actionId": "string"
+      },
+      "receipt": "actualState, effects",
+      "capability": "action.undo",
+      "authorization": "explicit_or_preapproved",
+      "note": "Only enabled when real inverse action exists; inverse action inherits policy and verifies result."
+    },
+    "action.retry": {
+      "target": "action",
+      "risk": "R1",
+      "params": {
+        "actionId": "string"
+      },
+      "receipt": "newActionId",
+      "capability": "action.retry",
+      "authorization": "explicit_or_preapproved",
+      "note": "Creates new Action ID, retains original risk, revalidates permission, never repeats completed side effects silently."
+    },
+    "action.dismiss": {
+      "target": "notification",
+      "risk": "R1",
+      "params": {},
+      "receipt": "visible",
+      "capability": "action.dismiss",
+      "authorization": "explicit_or_preapproved"
+    },
+    "system.volume": {
+      "target": "system",
+      "risk": "R1",
+      "params": {
+        "volume": "number"
+      },
+      "receipt": "actualVolume",
+      "capability": "system.volume",
+      "authorization": "explicit_or_preapproved"
+    },
+    "system.dnd": {
+      "target": "system",
+      "risk": "R1",
+      "params": {
+        "enabled": "boolean"
+      },
+      "receipt": "actualPolicy",
+      "capability": "system.dnd",
+      "authorization": "explicit_or_preapproved"
+    },
+    "component.preview": {
+      "target": "component",
+      "risk": "R0",
+      "params": {},
+      "receipt": "previewRef",
+      "capability": "component.preview",
+      "authorization": "scope"
+    },
+    "app.focus": {
+      "target": "application",
+      "risk": "R1",
+      "params": {
+        "appId": "string",
+        "windowRef": "string"
+      },
+      "receipt": "actualWindowRef, presentationMode",
+      "capability": "app.focus",
+      "authorization": "explicit_or_preapproved"
+    },
+    "app.handoffResource": {
+      "target": "application",
+      "risk": "R2",
+      "params": {
+        "appId": "string",
+        "windowRef": "string",
+        "resourceId": "string",
+        "destination": "string"
+      },
+      "receipt": "actualTarget, deliveredReference",
+      "capability": "app.handoffResource",
+      "authorization": "per_action_confirmation",
+      "approvalBinding": "actionId + actionType + target + contextId + canonical params SHA-256 + scope + expiry; one use; trusted issuer",
+      "note": "向指定外部应用交付资源；目标不支持或授权不足则拒绝，不自动提交/发送；外发目标与数据范围可见。"
+    }
+  }
+}

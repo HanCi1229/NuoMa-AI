@@ -1,0 +1,53 @@
+{
+  "results": [
+    {
+      "name": "initial desktop and application clearly labeled simulation",
+      "status": "passed"
+    },
+    {
+      "name": "island collapse and expand",
+      "status": "passed"
+    },
+    {
+      "name": "island drag persists and resize works",
+      "status": "passed"
+    },
+    {
+      "name": "resource drag adds a reference without upload; delivery requires confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "app input keeps focus and draft while typing",
+      "status": "passed"
+    },
+    {
+      "name": "main applications open switch and combine",
+      "status": "passed"
+    },
+    {
+      "name": "natural language progress and feedback",
+      "status": "passed"
+    },
+    {
+      "name": "snapshot restore roundtrip restores media and application state",
+      "status": "passed"
+    },
+    {
+      "name": "all 9 settings groups and 36 leaf pages render",
+      "status": "passed"
+    },
+    {
+      "name": "resource search and keyboard reference fallback",
+      "status": "passed"
+    },
+    {
+      "name": "reload preserves snapshot and current state",
+      "status": "passed"
+    },
+    {
+      "name": "1280 and 1920 desktop have no horizontal document overflow",
+      "status": "passed"
+    }
+  ],
+  "errors": []
+}

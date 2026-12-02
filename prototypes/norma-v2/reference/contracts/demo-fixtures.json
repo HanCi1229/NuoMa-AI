@@ -1,0 +1,77 @@
+{
+  "context": {
+    "contextId": "ctx-demo",
+    "focusId": "F01",
+    "resourceIds": [
+      "file-demo"
+    ],
+    "scene": "work",
+    "userPinned": [],
+    "runIds": [],
+    "focusAppId": "demo-external-app",
+    "focusWindowRef": "demo-window"
+  },
+  "resource": {
+    "id": "file-demo",
+    "kind": "file",
+    "sourceId": "local-index",
+    "locator": "token:demo-file",
+    "version": "1",
+    "availability": "available",
+    "permissionScope": "project-demo",
+    "sensitivity": "personal",
+    "ts": "2026-12-02T16:24:00+08:00"
+  },
+  "action": {
+    "actionId": "act-demo",
+    "actionType": "resource.reference",
+    "target": "ctx-demo",
+    "contextId": "ctx-demo",
+    "params": {
+      "resourceId": "file-demo"
+    },
+    "risk": "R1",
+    "approvalId": null,
+    "status": "succeeded",
+    "idempotencyKey": "demo-reference-1",
+    "createdAt": "2026-12-02T16:24:00+08:00"
+  },
+  "receipt": {
+    "actionId": "act-demo",
+    "status": "succeeded",
+    "adapterId": "demo-reference-adapter",
+    "ts": "2026-12-02T16:24:01+08:00",
+    "updatedState": {
+      "referenceId": "ref-demo"
+    },
+    "error": null,
+    "effects": [
+      "reference_created"
+    ]
+  },
+  "component": {
+    "componentId": "C01",
+    "contextId": "ctx-demo",
+    "variant": "island",
+    "rect": [
+      32,
+      104,
+      344,
+      464
+    ],
+    "visible": true,
+    "pinned": false,
+    "freshness": "available",
+    "capabilityFlags": {
+      "file.search": true,
+      "resource.reference": true
+    },
+    "payload": {
+      "query": "客服方案",
+      "resourceRefs": [
+        "file-demo"
+      ]
+    },
+    "uiStatus": "ready"
+  }
+}

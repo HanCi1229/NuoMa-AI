@@ -1,0 +1,643 @@
+{
+  "version": "2.0",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "safe": 32,
+    "grid": 8,
+    "gap": 24
+  },
+  "colors": {
+    "text": "#F4F6FA",
+    "muted": "#B7C2D2",
+    "surface": "#172333",
+    "surfaceSolid": "#202D3D",
+    "border": "#435267",
+    "accent": "#90BFFF",
+    "accentText": "#122136",
+    "success": "#87CBB1",
+    "warning": "#F3CE89",
+    "danger": "#FF9A9A",
+    "focus": "#B6D4FF",
+    "scrim": "#0C1521"
+  },
+  "radius": {
+    "s": 8,
+    "m": 12,
+    "l": 16,
+    "xl": 24,
+    "pill": 999
+  },
+  "space": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    40,
+    48,
+    64
+  ],
+  "font": {
+    "family": "Segoe UI Variable, Microsoft YaHei UI, Noto Sans CJK SC, sans-serif",
+    "body": 16,
+    "caption": 13,
+    "label": 14,
+    "title": 20,
+    "heading": 28,
+    "clock": 48
+  },
+  "motion_ms": {
+    "hover": 120,
+    "expand": 240,
+    "focus": 320,
+    "scene": 420,
+    "toast": 180
+  },
+  "layout": {
+    "work": {
+      "focus": [
+        416,
+        104,
+        1088,
+        808
+      ],
+      "files": [
+        32,
+        104,
+        344,
+        464
+      ],
+      "music": [
+        32,
+        600,
+        344,
+        176
+      ],
+      "messages": [
+        1544,
+        104,
+        344,
+        320
+      ],
+      "tasks": [
+        1544,
+        448,
+        344,
+        264
+      ]
+    },
+    "standby": {
+      "clock": [
+        32,
+        32,
+        280,
+        100
+      ],
+      "music": [
+        1504,
+        168,
+        384,
+        176
+      ],
+      "message": [
+        1504,
+        368,
+        384,
+        112
+      ]
+    },
+    "entertainment": {
+      "focus": [
+        392,
+        112,
+        1120,
+        720
+      ],
+      "music": [
+        32,
+        152,
+        320,
+        176
+      ],
+      "recommendations": [
+        1552,
+        152,
+        336,
+        320
+      ]
+    },
+    "global_command": [
+      640,
+      984,
+      640,
+      56
+    ],
+    "persona": [
+      1808,
+      896,
+      80,
+      80
+    ],
+    "system_status": [
+      1648,
+      32,
+      240,
+      32
+    ]
+  },
+  "component": {
+    "files": {
+      "micro": [
+        112,
+        48
+      ],
+      "island": [
+        344,
+        464
+      ],
+      "focus": [
+        800,
+        640
+      ],
+      "visible_rows": 4,
+      "row_h": 56,
+      "title_h": 40,
+      "filter_h": 28,
+      "search_h": 40,
+      "footer_h": 32,
+      "padding": 16,
+      "gap": 12,
+      "scroll": true
+    },
+    "music": {
+      "micro": [
+        200,
+        48
+      ],
+      "island": [
+        344,
+        176
+      ],
+      "focus": [
+        800,
+        560
+      ],
+      "album_size": 64,
+      "scene_sizes": {
+        "work": [
+          344,
+          176
+        ],
+        "standby": [
+          384,
+          176
+        ],
+        "entertainment": [
+          320,
+          176
+        ]
+      }
+    },
+    "message": {
+      "micro": [
+        128,
+        48
+      ],
+      "island": [
+        344,
+        320
+      ],
+      "focus": [
+        800,
+        640
+      ],
+      "standby_summary": [
+        384,
+        112
+      ]
+    },
+    "tasks": {
+      "micro": [
+        128,
+        48
+      ],
+      "island": [
+        344,
+        264
+      ],
+      "focus": [
+        800,
+        640
+      ]
+    },
+    "browser": {
+      "micro": [
+        128,
+        48
+      ],
+      "island": [
+        344,
+        320
+      ],
+      "focus": [
+        1088,
+        808
+      ]
+    },
+    "calendar": {
+      "micro": [
+        112,
+        48
+      ],
+      "island": [
+        344,
+        288
+      ],
+      "focus": [
+        800,
+        640
+      ]
+    },
+    "clipboard": {
+      "micro": [
+        112,
+        48
+      ],
+      "island": [
+        344,
+        320
+      ],
+      "focus": [
+        800,
+        640
+      ]
+    },
+    "artifact": {
+      "micro": [
+        128,
+        48
+      ],
+      "island": [
+        344,
+        320
+      ],
+      "focus": [
+        1088,
+        808
+      ]
+    },
+    "recommendation": {
+      "micro": [
+        128,
+        48
+      ],
+      "island": [
+        336,
+        320
+      ],
+      "focus": [
+        800,
+        640
+      ]
+    },
+    "focus_agent": {
+      "default": [
+        1088,
+        808
+      ],
+      "min": [
+        640,
+        480
+      ],
+      "title_h": 48,
+      "padding": 24
+    },
+    "focus_media": {
+      "default": [
+        1120,
+        720
+      ],
+      "title_h": 48,
+      "controls_h": 48,
+      "min": [
+        640,
+        480
+      ],
+      "content_ratio": "contain"
+    },
+    "card_frame": {
+      "padding": 16,
+      "title_h": 40,
+      "radius": 16,
+      "border": 1
+    },
+    "button": {
+      "h": 36,
+      "min_w": 80,
+      "radius": 8,
+      "icon_hit": [
+        32,
+        32
+      ],
+      "icon_size": 20
+    },
+    "global_input": {
+      "default": [
+        640,
+        56
+      ],
+      "min_w": 320,
+      "radius": 28
+    },
+    "permission_modal": {
+      "width": [
+        480,
+        560
+      ],
+      "padding": 24
+    },
+    "app_picker": {
+      "default": [
+        560,
+        420
+      ],
+      "search_h": 40,
+      "row_h": 56
+    },
+    "settings": {
+      "default": [
+        760,
+        640
+      ]
+    }
+  },
+  "opacity": {
+    "surface": 0.88,
+    "solid": 1.0,
+    "shadow": 0.22
+  },
+  "breakpoints": {
+    "standard": 1600,
+    "compact": 1280,
+    "below1280": "single_focus_on_demand_islands"
+  },
+  "material": {
+    "background": "rgba(23,35,51,0.88)",
+    "blur_dip": 24,
+    "solid": "#202D3D",
+    "border": "#435267",
+    "shadow": "0 8px 24px rgba(12,21,33,0.22)",
+    "roles": {
+      "focus": {
+        "background": "#172331",
+        "border": "#536777",
+        "radius": 16
+      },
+      "resource": {
+        "background": "rgba(27,40,47,0.95)",
+        "border": "#667D7D",
+        "radius": 16
+      },
+      "ambient": {
+        "background": "rgba(39,43,55,0.93)",
+        "border": "#777789",
+        "radius": 16
+      },
+      "feedback": {
+        "background": "#26343D",
+        "border": "#8AABAD",
+        "radius": 16
+      },
+      "utility": {
+        "background": "rgba(23,35,51,0.88)",
+        "border": "#435267",
+        "radius": 16
+      }
+    },
+    "rule": "焦点实底；资源暖灰绿；伴随音乐暖灰紫；主动建议青灰；公共控件保持原色。高对比模式全部实底。"
+  },
+  "persona": {
+    "affect": [
+      "calm",
+      "bright",
+      "curious",
+      "gentle"
+    ],
+    "operation": [
+      "idle",
+      "listening",
+      "speaking",
+      "acting",
+      "waiting",
+      "error"
+    ],
+    "operationPriority": true,
+    "reducedMotion": "静态图形与文字；语音不自动播报私密消息；状态与情绪分别记录。"
+  },
+  "responsiveLayouts": {
+    "1440x900": {
+      "scene": "work",
+      "rects": {
+        "F01": [
+          344,
+          96,
+          1072,
+          704
+        ],
+        "C01": [
+          24,
+          96,
+          296,
+          420
+        ],
+        "C02": [
+          24,
+          540,
+          296,
+          176
+        ],
+        "G01": [
+          400,
+          824,
+          640,
+          56
+        ],
+        "P01": [
+          1336,
+          816,
+          80,
+          80
+        ],
+        "S01": [
+          1176,
+          24,
+          240,
+          32
+        ]
+      },
+      "hiddenOrOnDemand": [
+        "C03",
+        "C04"
+      ],
+      "rule": "保留主区和全局入口；边栏降级为按需浮岛，不全局等比缩放；主区内滚动。"
+    },
+    "1280x800": {
+      "scene": "work",
+      "rects": {
+        "F01": [
+          320,
+          80,
+          936,
+          632
+        ],
+        "C01": [
+          24,
+          80,
+          272,
+          408
+        ],
+        "C02": [
+          24,
+          512,
+          272,
+          176
+        ],
+        "G01": [
+          320,
+          728,
+          640,
+          56
+        ],
+        "P01": [
+          1176,
+          712,
+          80,
+          80
+        ],
+        "S01": [
+          1016,
+          24,
+          240,
+          32
+        ]
+      },
+      "hiddenOrOnDemand": [
+        "C03",
+        "C04"
+      ],
+      "rule": "保留主区和全局入口；边栏降级为按需浮岛，不全局等比缩放；主区内滚动。"
+    },
+    "1024x768": {
+      "scene": "work",
+      "rects": {
+        "F01": [
+          16,
+          72,
+          992,
+          616
+        ],
+        "G01": [
+          192,
+          704,
+          640,
+          48
+        ],
+        "P01": [
+          928,
+          688,
+          80,
+          80
+        ],
+        "S01": [
+          768,
+          24,
+          240,
+          32
+        ],
+        "C01": [
+          16,
+          16,
+          184,
+          40
+        ]
+      },
+      "hiddenOrOnDemand": [
+        "C03",
+        "C04",
+        "C02"
+      ],
+      "rule": "保留主区和全局入口；边栏降级为按需浮岛，不全局等比缩放；主区内滚动。"
+    },
+    "1280x720": {
+      "scene": "work",
+      "rects": {
+        "F01": [
+          320,
+          80,
+          936,
+          552
+        ],
+        "C01": [
+          24,
+          80,
+          272,
+          384
+        ],
+        "C02": [
+          24,
+          488,
+          272,
+          176
+        ],
+        "G01": [
+          320,
+          648,
+          640,
+          56
+        ],
+        "P01": [
+          1176,
+          632,
+          80,
+          80
+        ],
+        "S01": [
+          1016,
+          24,
+          240,
+          32
+        ]
+      },
+      "hiddenOrOnDemand": [
+        "C03",
+        "C04"
+      ],
+      "rule": "保留主区和全局入口；边栏降级为按需浮岛，不全局等比缩放；主区内滚动。"
+    }
+  },
+  "proactiveLayout": {
+    "triggers": [
+      "authorized_context_change",
+      "explicit_intent",
+      "resource_discovery"
+    ],
+    "rules": [
+      "不移动固定组件",
+      "拖拽、输入、全屏期间不自动重排",
+      "建议可忽略或撤销",
+      "不将呈现等同于引用、外发或写入",
+      "用户拒绝后同事件不重复提醒"
+    ],
+    "sequence": [
+      "observe",
+      "propose",
+      "present",
+      "user_accept_or_dismiss",
+      "execute_if_authorized",
+      "receipt",
+      "restore_or_keep"
+    ]
+  }
+}

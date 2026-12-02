@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "viewport": "1280x800",
+  "checks": [
+    "file URL renders",
+    "snapshot saves offline",
+    "no external requests",
+    "no page errors"
+  ],
+  "errors": [],
+  "external": []
+}

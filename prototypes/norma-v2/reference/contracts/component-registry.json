@@ -1,0 +1,2268 @@
+{
+  "version": "2.0",
+  "components": {
+    "B01": {
+      "id": "B01",
+      "title": "浮岛框",
+      "source": "组件框架",
+      "fields": [
+        "componentId",
+        "rect",
+        "variant",
+        "pinned",
+        "status"
+      ],
+      "defaultSizeDip": [
+        344,
+        264
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            344,
+            264
+          ],
+          "png": "visual/B01-default.png",
+          "html": "source/B01-default.html"
+        }
+      },
+      "actionIds": [
+        "layout.move",
+        "layout.resize",
+        "layout.pin",
+        "layout.variant",
+        "layout.dismiss"
+      ],
+      "behavior": [
+        "支持鼠标和键盘；拖拽期间暂停自动重排。",
+        "原生窗口无法嵌入时使用真实伴随窗口。"
+      ],
+      "geometry": [
+        "B01 标题40、内距16、内容间距12；B02 圆角16、内距24。",
+        "移动、缩放、最小化、固定、关闭；自动布局尊重用户固定。"
+      ],
+      "relation": "B01 微缩 ⇄ 浮岛 ⇄ B02 焦点，保持同一组件 ID 与资源引用。",
+      "fallback": "S08"
+    },
+    "B02": {
+      "id": "B02",
+      "title": "焦点窗口",
+      "source": "焦点框架",
+      "fields": [
+        "componentId",
+        "rect",
+        "variant",
+        "focus",
+        "status"
+      ],
+      "defaultSizeDip": [
+        640,
+        480
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            640,
+            480
+          ],
+          "png": "visual/B02-default.png",
+          "html": "source/B02-default.html"
+        }
+      },
+      "actionIds": [
+        "layout.move",
+        "layout.resize",
+        "layout.pin",
+        "layout.variant",
+        "layout.dismiss"
+      ],
+      "behavior": [
+        "支持鼠标和键盘；拖拽期间暂停自动重排。",
+        "原生窗口无法嵌入时使用真实伴随窗口。"
+      ],
+      "geometry": [
+        "B01 标题40、内距16、内容间距12；B02 圆角16、内距24。",
+        "移动、缩放、最小化、固定、关闭；自动布局尊重用户固定。"
+      ],
+      "relation": "B01 微缩 ⇄ 浮岛 ⇄ B02 焦点，保持同一组件 ID 与资源引用。",
+      "fallback": "S08"
+    },
+    "B03": {
+      "id": "B03",
+      "title": "主按钮",
+      "source": "动作按钮",
+      "fields": [
+        "actionId",
+        "label",
+        "status",
+        "disabled",
+        "reason"
+      ],
+      "defaultSizeDip": [
+        104,
+        36
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "disabled",
+        "hover",
+        "pressed",
+        "focus",
+        "loading",
+        "danger"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            104,
+            36
+          ],
+          "png": "visual/B03-default.png",
+          "html": "source/B03-default.html"
+        },
+        "disabled": {
+          "sizeDip": [
+            104,
+            36
+          ],
+          "png": "visual/B03-disabled.png",
+          "html": "source/B03-disabled.html"
+        },
+        "hover": {
+          "sizeDip": [
+            104,
+            36
+          ],
+          "png": "visual/B03-hover.png",
+          "html": "source/B03-hover.html"
+        },
+        "pressed": {
+          "sizeDip": [
+            104,
+            36
+          ],
+          "png": "visual/B03-pressed.png",
+          "html": "source/B03-pressed.html"
+        },
+        "focus": {
+          "sizeDip": [
+            104,
+            36
+          ],
+          "png": "visual/B03-focus.png",
+          "html": "source/B03-focus.html"
+        },
+        "loading": {
+          "sizeDip": [
+            104,
+            36
+          ],
+          "png": "visual/B03-loading.png",
+          "html": "source/B03-loading.html"
+        },
+        "danger": {
+          "sizeDip": [
+            104,
+            36
+          ],
+          "png": "visual/B03-danger.png",
+          "html": "source/B03-danger.html"
+        }
+      },
+      "actionIds": [],
+      "behavior": [
+        "每卡最多一个主要按钮；危险动作使用清楚文字。",
+        "执行后等待真实回执；不可用不发出动作。"
+      ],
+      "geometry": [
+        "主按钮圆角8、内距12；图标按钮间距8，支持 tooltip 与可读名称。",
+        "正常、悬停、按下、聚焦、禁用、加载、危险状态。"
+      ],
+      "relation": "按钮与 G01 使用相同 action ID；S04 处理高风险。",
+      "fallback": "inline_error",
+      "actionBinding": "actionId required at runtime; no implicit system access"
+    },
+    "B04": {
+      "id": "B04",
+      "title": "图标按钮",
+      "source": "图标按钮",
+      "fields": [
+        "actionId",
+        "accessibleName",
+        "status",
+        "disabled",
+        "reason"
+      ],
+      "defaultSizeDip": [
+        32,
+        32
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus",
+        "disabled"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            32,
+            32
+          ],
+          "png": "visual/B04-default.png",
+          "html": "source/B04-default.html"
+        },
+        "hover": {
+          "sizeDip": [
+            32,
+            32
+          ],
+          "png": "visual/B04-hover.png",
+          "html": "source/B04-hover.html"
+        },
+        "pressed": {
+          "sizeDip": [
+            32,
+            32
+          ],
+          "png": "visual/B04-pressed.png",
+          "html": "source/B04-pressed.html"
+        },
+        "focus": {
+          "sizeDip": [
+            32,
+            32
+          ],
+          "png": "visual/B04-focus.png",
+          "html": "source/B04-focus.html"
+        },
+        "disabled": {
+          "sizeDip": [
+            32,
+            32
+          ],
+          "png": "visual/B04-disabled.png",
+          "html": "source/B04-disabled.html"
+        }
+      },
+      "actionIds": [],
+      "behavior": [
+        "每卡最多一个主要按钮；危险动作使用清楚文字。",
+        "执行后等待真实回执；不可用不发出动作。"
+      ],
+      "geometry": [
+        "主按钮圆角8、内距12；图标按钮间距8，支持 tooltip 与可读名称。",
+        "正常、悬停、按下、聚焦、禁用、加载、危险状态。"
+      ],
+      "relation": "按钮与 G01 使用相同 action ID；S04 处理高风险。",
+      "fallback": "inline_error",
+      "actionBinding": "actionId required at runtime; no implicit system access"
+    },
+    "B05": {
+      "id": "B05",
+      "title": "文本输入",
+      "source": "输入控件",
+      "fields": [
+        "value",
+        "placeholder",
+        "focus",
+        "disabled",
+        "error",
+        "composition"
+      ],
+      "defaultSizeDip": [
+        320,
+        40
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            320,
+            40
+          ],
+          "png": "visual/B05-default.png",
+          "html": "source/B05-default.html"
+        },
+        "focus": {
+          "sizeDip": [
+            320,
+            40
+          ],
+          "png": "visual/B05-focus.png",
+          "html": "source/B05-focus.html"
+        },
+        "error": {
+          "sizeDip": [
+            320,
+            40
+          ],
+          "png": "visual/B05-error.png",
+          "html": "source/B05-error.html"
+        },
+        "disabled": {
+          "sizeDip": [
+            320,
+            40
+          ],
+          "png": "visual/B05-disabled.png",
+          "html": "source/B05-disabled.html"
+        }
+      },
+      "actionIds": [],
+      "behavior": [
+        "点击预览、双击打开；可拖入 F01/G01 或键盘加入。",
+        "移除引用不删除源文件；敏感文件外发需确认。"
+      ],
+      "geometry": [
+        "B05 圆角12、内距12；支持多行、错误、禁用、输入法组合。",
+        "B06 图标32、内距12；选中、悬停、聚焦、失效。"
+      ],
+      "relation": "B06 资源对象 → B05 输入引用 → F01 或 G01 → 实际任务。",
+      "fallback": "inline_error"
+    },
+    "B06": {
+      "id": "B06",
+      "title": "资源列表行",
+      "source": "资源列表行",
+      "fields": [
+        "resourceId",
+        "kind",
+        "title",
+        "source",
+        "selected",
+        "validity"
+      ],
+      "defaultSizeDip": [
+        312,
+        56
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            312,
+            56
+          ],
+          "png": "visual/B06-default.png",
+          "html": "source/B06-default.html"
+        }
+      },
+      "actionIds": [
+        "resource.reference",
+        "file.preview"
+      ],
+      "behavior": [
+        "点击预览、双击打开；可拖入 F01/G01 或键盘加入。",
+        "移除引用不删除源文件；敏感文件外发需确认。"
+      ],
+      "geometry": [
+        "B05 圆角12、内距12；支持多行、错误、禁用、输入法组合。",
+        "B06 图标32、内距12；选中、悬停、聚焦、失效。"
+      ],
+      "relation": "B06 资源对象 → B05 输入引用 → F01 或 G01 → 实际任务。",
+      "fallback": "S08"
+    },
+    "B07": {
+      "id": "B07",
+      "title": "状态标记",
+      "source": "状态标记",
+      "fields": [
+        "status",
+        "label",
+        "severity"
+      ],
+      "defaultSizeDip": [
+        112,
+        24
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "waiting"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            112,
+            24
+          ],
+          "png": "visual/B07-default.png",
+          "html": "source/B07-default.html"
+        },
+        "waiting": {
+          "sizeDip": [
+            112,
+            24
+          ],
+          "png": "visual/B07-waiting.png",
+          "html": "source/B07-waiting.html"
+        }
+      },
+      "actionIds": [],
+      "behavior": [
+        "只有真实回执才显示已完成；非关键提示可自动消退。",
+        "提供清晰的下一步或撤销；避免重复播报。"
+      ],
+      "geometry": [
+        "B07 字号13、图标14、圆角12；颜色与文字共同表达。",
+        "B08 内距16，出现180ms；重要失败与确认保持到处理。"
+      ],
+      "relation": "C04/C08 及所有组件订阅状态；S07/S08 处理反馈和异常。",
+      "fallback": "inline_error"
+    },
+    "B08": {
+      "id": "B08",
+      "title": "浮出提示",
+      "source": "反馈提示",
+      "fields": [
+        "actionId",
+        "label",
+        "severity",
+        "reversible",
+        "dismissible"
+      ],
+      "defaultSizeDip": [
+        320,
+        144
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            320,
+            144
+          ],
+          "png": "visual/B08-default.png",
+          "html": "source/B08-default.html"
+        }
+      },
+      "actionIds": [
+        "action.undo",
+        "action.dismiss"
+      ],
+      "behavior": [
+        "只有真实回执才显示已完成；非关键提示可自动消退。",
+        "提供清晰的下一步或撤销；避免重复播报。"
+      ],
+      "geometry": [
+        "B07 字号13、图标14、圆角12；颜色与文字共同表达。",
+        "B08 内距16，出现180ms；重要失败与确认保持到处理。"
+      ],
+      "relation": "C04/C08 及所有组件订阅状态；S07/S08 处理反馈和异常。",
+      "fallback": "S08"
+    },
+    "C01": {
+      "id": "C01",
+      "title": "本地文件与资源浮岛",
+      "source": "授权文件索引",
+      "fields": [
+        "query",
+        "filter",
+        "resourceRefs",
+        "selectedId",
+        "freshness",
+        "totalCount"
+      ],
+      "defaultSizeDip": [
+        344,
+        464
+      ],
+      "variants": [
+        "micro",
+        "island",
+        "focus"
+      ],
+      "states": [
+        "default",
+        "micro",
+        "search",
+        "selected",
+        "error"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            344,
+            464
+          ],
+          "png": "visual/C01-default.png",
+          "html": "source/C01-default.html"
+        },
+        "micro": {
+          "sizeDip": [
+            112,
+            48
+          ],
+          "png": "visual/C01-micro.png",
+          "html": "source/C01-micro.html"
+        },
+        "search": {
+          "sizeDip": [
+            800,
+            640
+          ],
+          "png": "visual/C01-search.png",
+          "html": "source/C01-search.html"
+        },
+        "selected": {
+          "sizeDip": [
+            344,
+            464
+          ],
+          "png": "visual/C01-selected.png",
+          "html": "source/C01-selected.html"
+        },
+        "error": {
+          "sizeDip": [
+            344,
+            464
+          ],
+          "png": "visual/C01-error.png",
+          "html": "source/C01-error.html"
+        }
+      },
+      "actionIds": [
+        "file.search",
+        "file.preview",
+        "file.open",
+        "resource.reference",
+        "resource.pin",
+        "permission.request",
+        "layout.move",
+        "layout.resize",
+        "layout.pin",
+        "layout.variant",
+        "layout.dismiss"
+      ],
+      "behavior": [
+        "拖放到 F01 的真实目标应用；支持时发起资源投放，校验权限与能力；不支持时保留引用并提示手动操作。单击预览，双击打开。",
+        "仅查授权目录；删除、覆盖、外发需确认。"
+      ],
+      "geometry": [
+        "浮岛344×464（最小280×240）；标题40；内距16；筛选28；搜索40；列表行56。",
+        "默认4完整行；标题40+上下内距32+筛选28+搜索40+3×12间距+4×56+提示32=432，余32用于弹性列表空间；超出滚动，不扩张外框。"
+      ],
+      "relation": "C01 → 本地引用 → 授权后投放 F01 → 外部应用处理 → C04/C08（能力可用时） → C01。",
+      "fallback": "S08",
+      "variantSizesDip": {
+        "micro": [
+          112,
+          48
+        ],
+        "island": [
+          344,
+          464
+        ],
+        "focus": [
+          800,
+          640
+        ]
+      }
+    },
+    "C02": {
+      "id": "C02",
+      "title": "音乐浮岛",
+      "source": "媒体会话 / 音乐服务",
+      "fields": [
+        "sessionId",
+        "title",
+        "artist",
+        "artwork",
+        "positionMs",
+        "durationMs",
+        "playbackStatus",
+        "volume",
+        "favorite",
+        "searchResults"
+      ],
+      "defaultSizeDip": [
+        344,
+        176
+      ],
+      "variants": [
+        "micro",
+        "island",
+        "focus"
+      ],
+      "states": [
+        "default",
+        "micro",
+        "focus",
+        "error",
+        "paused"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            344,
+            176
+          ],
+          "png": "visual/C02-default.png",
+          "html": "source/C02-default.html"
+        },
+        "micro": {
+          "sizeDip": [
+            200,
+            48
+          ],
+          "png": "visual/C02-micro.png",
+          "html": "source/C02-micro.html"
+        },
+        "focus": {
+          "sizeDip": [
+            800,
+            560
+          ],
+          "png": "visual/C02-focus.png",
+          "html": "source/C02-focus.html"
+        },
+        "error": {
+          "sizeDip": [
+            344,
+            176
+          ],
+          "png": "visual/C02-error.png",
+          "html": "source/C02-error.html"
+        },
+        "paused": {
+          "sizeDip": [
+            344,
+            176
+          ],
+          "png": "visual/C02-paused.png",
+          "html": "source/C02-paused.html"
+        }
+      },
+      "actionIds": [
+        "media.play",
+        "media.pause",
+        "media.skip",
+        "media.seek",
+        "media.volume",
+        "media.search",
+        "media.favorite",
+        "app.open",
+        "layout.move",
+        "layout.resize",
+        "layout.pin",
+        "layout.variant",
+        "layout.dismiss"
+      ],
+      "behavior": [
+        "点击与“换点适合写文章的歌”调用同一适配器；频繁切歌可提出建议。",
+        "只显示实际可用的搜索/收藏/播放能力，不假装全功能。"
+      ],
+      "geometry": [
+        "封面 64（浮岛）；进度 4；控制区 ≥32；焦点显示搜索、队列、歌词（如支持）。",
+        "播放/暂停/无媒体/连接异常分别呈现。"
+      ],
+      "relation": "C02 与 F01 并行；G01 语音控制；S05 提建议；S08 显示控制失败。",
+      "fallback": "S08",
+      "variantSizesDip": {
+        "micro": [
+          200,
+          48
+        ],
+        "island": [
+          344,
+          176
+        ],
+        "focus": [
+          800,
+          560
+        ]
+      }
+    },
+    "C03": {
+      "id": "C03",
+      "title": "消息浮岛与口语化转述",
+      "source": "授权通知 / 消息适配器",
+      "fields": [
+        "threadId",
+        "sender",
+        "source",
+        "unread",
+        "summary",
+        "originalRefs",
+        "draftId",
+        "receipt",
+        "dnd"
+      ],
+      "defaultSizeDip": [
+        344,
+        320
+      ],
+      "variants": [
+        "micro",
+        "island",
+        "focus"
+      ],
+      "states": [
+        "default",
+        "micro",
+        "focus",
+        "error",
+        "draft",
+        "sent",
+        "muted"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            344,
+            320
+          ],
+          "png": "visual/C03-default.png",
+          "html": "source/C03-default.html"
+        },
+        "micro": {
+          "sizeDip": [
+            128,
+            48
+          ],
+          "png": "visual/C03-micro.png",
+          "html": "source/C03-micro.html"
+        },
+        "focus": {
+          "sizeDip": [
+            800,
+            640
+          ],
+          "png": "visual/C03-focus.png",
+          "html": "source/C03-focus.html"
+        },
+        "error": {
+          "sizeDip": [
+            344,
+            320
+          ],
+          "png": "visual/C03-error.png",
+          "html": "source/C03-error.html"
+        },
+        "draft": {
+          "sizeDip": [
+            344,
+            320
+          ],
+          "png": "visual/C03-draft.png",
+          "html": "source/C03-draft.html"
+        },
+        "sent": {
+          "sizeDip": [
+            344,
+            320
+          ],
+          "png": "visual/C03-sent.png",
+          "html": "source/C03-sent.html"
+        },
+        "muted": {
+          "sizeDip": [
+            344,
+            320
+          ],
+          "png": "visual/C03-muted.png",
+          "html": "source/C03-muted.html"
+        }
+      },
+      "actionIds": [
+        "message.original",
+        "message.compose",
+        "message.send",
+        "message.mute",
+        "voice.speak",
+        "resource.reference",
+        "app.open",
+        "layout.move",
+        "layout.resize",
+        "layout.pin",
+        "layout.variant",
+        "layout.dismiss"
+      ],
+      "behavior": [
+        "诺玛可在已授权且适合的环境轻声播报：“小林问你生日怎么过。”",
+        "语音回复生成草稿，S04 确认后发送；会议/敏感内容默认不播报。"
+      ],
+      "geometry": [
+        "浮岛 min 280×176，消息行 64；发件人、来源、时间、AI 摘要、原文入口。",
+        "同会话归并，默认 30 秒窗口；紧急按策略。"
+      ],
+      "relation": "C03 → P01 语音 / S05 弱提示 → G01 回复意图 → S04 确认 → C03 实际回执。",
+      "fallback": "S08",
+      "variantSizesDip": {
+        "micro": [
+          128,
+          48
+        ],
+        "island": [
+          344,
+          320
+        ],
+        "focus": [
+          800,
+          640
+        ]
+      }
+    },
+    "C04": {
+      "id": "C04",
+      "title": "外部任务与进度浮岛",
+      "source": "外部应用可观测事件 / 诺玛控制动作回执",
+      "fields": [
+        "runIds",
+        "sourceAppId",
+        "sourceRunId",
+        "title",
+        "stage",
+        "status",
+        "progress",
+        "startedAt",
+        "resultRefs",
+        "error",
+        "observability"
+      ],
+      "defaultSizeDip": [
+        344,
+        264
+      ],
+      "variants": [
+        "micro",
+        "island",
+        "focus"
+      ],
+      "states": [
+        "default",
+        "micro",
+        "focus",
+        "error",
+        "result"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            344,
+            264
+          ],
+          "png": "visual/C04-default.png",
+          "html": "source/C04-default.html"
+        },
+        "micro": {
+          "sizeDip": [
+            128,
+            48
+          ],
+          "png": "visual/C04-micro.png",
+          "html": "source/C04-micro.html"
+        },
+        "focus": {
+          "sizeDip": [
+            800,
+            640
+          ],
+          "png": "visual/C04-focus.png",
+          "html": "source/C04-focus.html"
+        },
+        "error": {
+          "sizeDip": [
+            344,
+            264
+          ],
+          "png": "visual/C04-error.png",
+          "html": "source/C04-error.html"
+        },
+        "result": {
+          "sizeDip": [
+            344,
+            264
+          ],
+          "png": "visual/C04-result.png",
+          "html": "source/C04-result.html"
+        }
+      },
+      "actionIds": [
+        "task.details",
+        "task.pause",
+        "task.resume",
+        "task.cancel",
+        "task.retry",
+        "layout.move",
+        "layout.resize",
+        "layout.pin",
+        "layout.variant",
+        "layout.dismiss"
+      ],
+      "behavior": [
+        "点击任务进入对应外部应用详情；只有真实适配器提供能力时才允许暂停、取消和重试。",
+        "不可观测时显示未知/打开原应用；禁止推测进度或伪造任务状态。"
+      ],
+      "geometry": [
+        "运行行 72；标题 40；百分比仅在可量化时显示；否则使用阶段文字。",
+        "排队、运行、等待、暂停、完成、失败、取消。"
+      ],
+      "relation": "外部应用或诺玛调度动作 → C04 → C08；权限确认 S04，异常 S08。",
+      "fallback": "S08",
+      "variantSizesDip": {
+        "micro": [
+          128,
+          48
+        ],
+        "island": [
+          344,
+          264
+        ],
+        "focus": [
+          800,
+          640
+        ]
+      }
+    },
+    "C05": {
+      "id": "C05",
+      "title": "网页、搜索与知识资源",
+      "source": "授权网页 / 检索",
+      "fields": [
+        "query",
+        "resourceRefs",
+        "title",
+        "sourceUrl",
+        "summary",
+        "freshness"
+      ],
+      "defaultSizeDip": [
+        344,
+        320
+      ],
+      "variants": [
+        "micro",
+        "island",
+        "focus"
+      ],
+      "states": [
+        "default",
+        "micro",
+        "focus",
+        "error"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            344,
+            320
+          ],
+          "png": "visual/C05-default.png",
+          "html": "source/C05-default.html"
+        },
+        "micro": {
+          "sizeDip": [
+            128,
+            48
+          ],
+          "png": "visual/C05-micro.png",
+          "html": "source/C05-micro.html"
+        },
+        "focus": {
+          "sizeDip": [
+            1088,
+            808
+          ],
+          "png": "visual/C05-focus.png",
+          "html": "source/C05-focus.html"
+        },
+        "error": {
+          "sizeDip": [
+            344,
+            320
+          ],
+          "png": "visual/C05-error.png",
+          "html": "source/C05-error.html"
+        }
+      },
+      "actionIds": [
+        "web.search",
+        "web.open",
+        "resource.reference",
+        "file.preview",
+        "layout.move",
+        "layout.resize",
+        "layout.pin",
+        "layout.variant",
+        "layout.dismiss"
+      ],
+      "behavior": [
+        "自然语言检索或将网页拖入 F01；Agent 主动提供相关资料。",
+        "登录/访问受限时由用户处理；不伪造内容。"
+      ],
+      "geometry": [
+        "条目标题、站点、来源、更新时间与摘要/原文区分。",
+        "列表行 56；焦点为真实网页或明确标注的只读预览。"
+      ],
+      "relation": "C05 → F01 引用 → C08 / C04；来源失联转 S08。",
+      "fallback": "S08",
+      "variantSizesDip": {
+        "micro": [
+          128,
+          48
+        ],
+        "island": [
+          344,
+          320
+        ],
+        "focus": [
+          1088,
+          808
+        ]
+      }
+    },
+    "C06": {
+      "id": "C06",
+      "title": "日程与时间情境",
+      "source": "授权日历",
+      "fields": [
+        "date",
+        "timezone",
+        "resourceRefs",
+        "start",
+        "end",
+        "title",
+        "location",
+        "conflict"
+      ],
+      "defaultSizeDip": [
+        344,
+        288
+      ],
+      "variants": [
+        "micro",
+        "island",
+        "focus"
+      ],
+      "states": [
+        "default",
+        "micro",
+        "focus",
+        "error"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            344,
+            288
+          ],
+          "png": "visual/C06-default.png",
+          "html": "source/C06-default.html"
+        },
+        "micro": {
+          "sizeDip": [
+            112,
+            48
+          ],
+          "png": "visual/C06-micro.png",
+          "html": "source/C06-micro.html"
+        },
+        "focus": {
+          "sizeDip": [
+            800,
+            640
+          ],
+          "png": "visual/C06-focus.png",
+          "html": "source/C06-focus.html"
+        },
+        "error": {
+          "sizeDip": [
+            344,
+            288
+          ],
+          "png": "visual/C06-error.png",
+          "html": "source/C06-error.html"
+        }
+      },
+      "actionIds": [
+        "calendar.view",
+        "calendar.create",
+        "resource.reference",
+        "app.open",
+        "layout.move",
+        "layout.resize",
+        "layout.pin",
+        "layout.variant",
+        "layout.dismiss"
+      ],
+      "behavior": [
+        "会议前主动准备 C01/C05；用户确认后加入、创建或调整。",
+        "冲突显示候选；未授权则提供连接入口。"
+      ],
+      "geometry": [
+        "展示时间、时区、事件、来源、加入方式；私人日程隐藏细节。",
+        "微缩只显示下一事件；浮岛显示今日安排；焦点可编辑（需支持）。"
+      ],
+      "relation": "C06 → S05 主动建议 → C01/C05 → F01 准备 → 用户确认进入会议。",
+      "fallback": "S08",
+      "variantSizesDip": {
+        "micro": [
+          112,
+          48
+        ],
+        "island": [
+          344,
+          288
+        ],
+        "focus": [
+          800,
+          640
+        ]
+      }
+    },
+    "C07": {
+      "id": "C07",
+      "title": "剪贴板与临时素材",
+      "source": "本地剪贴板",
+      "fields": [
+        "enabled",
+        "items",
+        "kind",
+        "preview",
+        "copiedAt",
+        "sensitivity"
+      ],
+      "defaultSizeDip": [
+        344,
+        320
+      ],
+      "variants": [
+        "micro",
+        "island",
+        "focus"
+      ],
+      "states": [
+        "default",
+        "micro",
+        "focus",
+        "error"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            344,
+            320
+          ],
+          "png": "visual/C07-default.png",
+          "html": "source/C07-default.html"
+        },
+        "micro": {
+          "sizeDip": [
+            112,
+            48
+          ],
+          "png": "visual/C07-micro.png",
+          "html": "source/C07-micro.html"
+        },
+        "focus": {
+          "sizeDip": [
+            800,
+            640
+          ],
+          "png": "visual/C07-focus.png",
+          "html": "source/C07-focus.html"
+        },
+        "error": {
+          "sizeDip": [
+            344,
+            320
+          ],
+          "png": "visual/C07-error.png",
+          "html": "source/C07-error.html"
+        }
+      },
+      "actionIds": [
+        "clipboard.enable",
+        "clipboard.clear",
+        "resource.reference",
+        "resource.pin",
+        "layout.move",
+        "layout.resize",
+        "layout.pin",
+        "layout.variant",
+        "layout.dismiss"
+      ],
+      "behavior": [
+        "拖入 F01 或说“用刚才复制的那段”。",
+        "不自动记录密码或令牌；发送外部模型前按授权。"
+      ],
+      "geometry": [
+        "历史采集默认关闭，启用后本地保留；条目含类型、预览、时间。",
+        "支持固定、单项删除与清空；保留期限可配置。"
+      ],
+      "relation": "C07 → F01 / C05；隐私设置 S06；清空按 S04 风险策略。",
+      "fallback": "S08",
+      "variantSizesDip": {
+        "micro": [
+          112,
+          48
+        ],
+        "island": [
+          344,
+          320
+        ],
+        "focus": [
+          800,
+          640
+        ]
+      }
+    },
+    "C08": {
+      "id": "C08",
+      "title": "跨应用成果浮岛",
+      "source": "外部应用成果回执 / 授权本地文件索引",
+      "fields": [
+        "resultRefs",
+        "sourceAppId",
+        "runId",
+        "version",
+        "saveStatus",
+        "actualPath",
+        "createdAt"
+      ],
+      "defaultSizeDip": [
+        344,
+        320
+      ],
+      "variants": [
+        "micro",
+        "island",
+        "focus"
+      ],
+      "states": [
+        "default",
+        "micro",
+        "focus",
+        "error"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            344,
+            320
+          ],
+          "png": "visual/C08-default.png",
+          "html": "source/C08-default.html"
+        },
+        "micro": {
+          "sizeDip": [
+            128,
+            48
+          ],
+          "png": "visual/C08-micro.png",
+          "html": "source/C08-micro.html"
+        },
+        "focus": {
+          "sizeDip": [
+            1088,
+            808
+          ],
+          "png": "visual/C08-focus.png",
+          "html": "source/C08-focus.html"
+        },
+        "error": {
+          "sizeDip": [
+            344,
+            320
+          ],
+          "png": "visual/C08-error.png",
+          "html": "source/C08-error.html"
+        }
+      },
+      "actionIds": [
+        "file.preview",
+        "file.open",
+        "artifact.save",
+        "resource.reference",
+        "layout.move",
+        "layout.resize",
+        "layout.pin",
+        "layout.variant",
+        "layout.dismiss"
+      ],
+      "behavior": [
+        "拖入下一任务即可继续处理；“放到项目文件夹”按真实保存路径执行。",
+        "覆盖原件前确认；失败保留临时产物。"
+      ],
+      "geometry": [
+        "名称、类型、来源任务、生成/保存状态、时间与文件引用。",
+        "预览可提升焦点；只有验证文件存在后才显示已保存。"
+      ],
+      "relation": "来源应用 → C08 → C01；可引用到另一个真实主应用，保留来源。",
+      "fallback": "S08",
+      "variantSizesDip": {
+        "micro": [
+          128,
+          48
+        ],
+        "island": [
+          344,
+          320
+        ],
+        "focus": [
+          1088,
+          808
+        ]
+      }
+    },
+    "C09": {
+      "id": "C09",
+      "title": "媒体与娱乐推荐",
+      "source": "娱乐推荐",
+      "fields": [
+        "recommendationIds",
+        "resourceRefs",
+        "title",
+        "rationale",
+        "source",
+        "feedback"
+      ],
+      "defaultSizeDip": [
+        336,
+        320
+      ],
+      "variants": [
+        "micro",
+        "island",
+        "focus"
+      ],
+      "states": [
+        "default",
+        "micro",
+        "focus",
+        "error"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            336,
+            320
+          ],
+          "png": "visual/C09-default.png",
+          "html": "source/C09-default.html"
+        },
+        "micro": {
+          "sizeDip": [
+            128,
+            48
+          ],
+          "png": "visual/C09-micro.png",
+          "html": "source/C09-micro.html"
+        },
+        "focus": {
+          "sizeDip": [
+            800,
+            640
+          ],
+          "png": "visual/C09-focus.png",
+          "html": "source/C09-focus.html"
+        },
+        "error": {
+          "sizeDip": [
+            336,
+            320
+          ],
+          "png": "visual/C09-error.png",
+          "html": "source/C09-error.html"
+        }
+      },
+      "actionIds": [
+        "recommendation.accept",
+        "recommendation.dismiss",
+        "media.play",
+        "web.open",
+        "layout.move",
+        "layout.resize",
+        "layout.pin",
+        "layout.variant",
+        "layout.dismiss"
+      ],
+      "behavior": [
+        "“想放松一会儿”推荐候选；工作进度仍可静默保留。",
+        "拒绝后冷却；不擅自付费或自动播放不确定内容。"
+      ],
+      "geometry": [
+        "列表含媒体名、来源、推荐原因、播放/打开或关闭。",
+        "可按需提升主焦点；不显示无法实际打开的虚假结果。"
+      ],
+      "relation": "C09 → F01 焦点或 C02；S05 提议；S04 处理有风险动作。",
+      "fallback": "S08",
+      "variantSizesDip": {
+        "micro": [
+          128,
+          48
+        ],
+        "island": [
+          336,
+          320
+        ],
+        "focus": [
+          800,
+          640
+        ]
+      }
+    },
+    "F01": {
+      "id": "F01",
+      "title": "主应用空间",
+      "source": "第三方应用适配器 / 原生窗口",
+      "fields": [
+        "contextId",
+        "appId",
+        "windowRef",
+        "presentationMode",
+        "capabilityFlags",
+        "resourceRefs",
+        "runRefs",
+        "availability"
+      ],
+      "defaultSizeDip": [
+        1088,
+        808
+      ],
+      "variants": [
+        "focus",
+        "hidden"
+      ],
+      "states": [
+        "default",
+        "drag",
+        "running",
+        "result",
+        "empty",
+        "error",
+        "waiting_approval"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            1088,
+            808
+          ],
+          "png": "visual/F01-default.png",
+          "html": "source/F01-default.html"
+        },
+        "drag": {
+          "sizeDip": [
+            1088,
+            808
+          ],
+          "png": "visual/F01-drag.png",
+          "html": "source/F01-drag.html"
+        },
+        "running": {
+          "sizeDip": [
+            1088,
+            808
+          ],
+          "png": "visual/F01-running.png",
+          "html": "source/F01-running.html"
+        },
+        "result": {
+          "sizeDip": [
+            1088,
+            808
+          ],
+          "png": "visual/F01-result.png",
+          "html": "source/F01-result.html"
+        },
+        "empty": {
+          "sizeDip": [
+            1088,
+            808
+          ],
+          "png": "visual/F01-empty.png",
+          "html": "source/F01-empty.html"
+        },
+        "error": {
+          "sizeDip": [
+            1088,
+            808
+          ],
+          "png": "visual/F01-error.png",
+          "html": "source/F01-error.html"
+        },
+        "waiting_approval": {
+          "sizeDip": [
+            1088,
+            808
+          ],
+          "png": "visual/F01-waiting_approval.png",
+          "html": "source/F01-waiting_approval.html"
+        }
+      },
+      "actionIds": [
+        "app.open",
+        "app.focus",
+        "app.handoffResource",
+        "resource.reference",
+        "resource.unreference",
+        "layout.move",
+        "layout.resize",
+        "layout.pin",
+        "layout.variant",
+        "layout.dismiss"
+      ],
+      "behavior": [
+        "承载用户选定的 GPT、Codex、浏览器、编辑器等真实应用；不开发诺玛专属办公输入框或任务执行界面。",
+        "拖入资源前校验目标能力与权限；引用不等于上传或发送。外发必须独立授权。",
+        "无法嵌入时采用真实伴随窗口；无法投放时保留资源并提示手动操作，不伪造成功。"
+      ],
+      "geometry": [
+        "默认 x416 y104，1088×808 DIP；最小640×480；宿主标题栏48（原生窗口可保留其自身标题）。",
+        "内部界面归第三方应用；诺玛仅定义外围承载、拖放提示、焦点和能力反馈，不强制外部应用采用诺玛布局。"
+      ],
+      "relation": "G01 → 诺玛调度 → F01 真实主应用；C01/C03/C05 → 授权引用/投放 → F01；可观测任务进入 C04，产物进入 C08。",
+      "fallback": "S08"
+    },
+    "F02": {
+      "id": "F02",
+      "title": "媒体主工作区",
+      "source": "媒体会话",
+      "fields": [
+        "sessionId",
+        "resourceId",
+        "title",
+        "artwork",
+        "positionMs",
+        "durationMs",
+        "playbackStatus",
+        "volume"
+      ],
+      "defaultSizeDip": [
+        1120,
+        720
+      ],
+      "variants": [
+        "focus",
+        "hidden"
+      ],
+      "states": [
+        "default",
+        "paused",
+        "error"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            1120,
+            720
+          ],
+          "png": "visual/F02-default.png",
+          "html": "source/F02-default.html"
+        },
+        "paused": {
+          "sizeDip": [
+            1120,
+            720
+          ],
+          "png": "visual/F02-paused.png",
+          "html": "source/F02-paused.html"
+        },
+        "error": {
+          "sizeDip": [
+            1120,
+            720
+          ],
+          "png": "visual/F02-error.png",
+          "html": "source/F02-error.html"
+        }
+      },
+      "actionIds": [
+        "media.play",
+        "media.pause",
+        "media.seek",
+        "media.volume",
+        "media.fullscreen",
+        "layout.variant",
+        "app.open",
+        "layout.move",
+        "layout.resize",
+        "layout.pin",
+        "layout.dismiss"
+      ],
+      "behavior": [
+        "F02 仅在用户选择媒体焦点后展开；播放控件及自然语言共用媒体动作。",
+        "切换焦点不重置播放时间；连接失败显示原因，可打开原应用。"
+      ],
+      "geometry": [
+        "默认 1120×720，最小 640×480；标题48、控制48；视频保持源比例，contain 留边。",
+        "播放、暂停、缓冲、来源不可用、全屏与恢复。全屏保持全局快捷唤醒。"
+      ],
+      "relation": "C09 推荐 → 用户选择 → F02 媒体焦点 → 退出/恢复原情境；C02 可按用户规则降音或暂停。",
+      "fallback": "S08"
+    },
+    "G01": {
+      "id": "G01",
+      "title": "全局自然语言入口",
+      "source": "诺玛智能中枢（独立于主应用）",
+      "fields": [
+        "scope",
+        "input",
+        "transcript",
+        "pendingIntent",
+        "candidateRefs",
+        "approvalId"
+      ],
+      "defaultSizeDip": [
+        640,
+        56
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "search",
+        "reply"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            640,
+            56
+          ],
+          "png": "visual/G01-default.png",
+          "html": "source/G01-default.html"
+        },
+        "search": {
+          "sizeDip": [
+            640,
+            56
+          ],
+          "png": "visual/G01-search.png",
+          "html": "source/G01-search.html"
+        },
+        "reply": {
+          "sizeDip": [
+            640,
+            56
+          ],
+          "png": "visual/G01-reply.png",
+          "html": "source/G01-reply.html"
+        }
+      },
+      "actionIds": [
+        "agent.submit",
+        "agent.clarify",
+        "voice.capture",
+        "voice.stop",
+        "agent.stop",
+        "resource.reference"
+      ],
+      "behavior": [
+        "日常对话、情感交流、桌面和跨应用意图走 G01；专业任务输入留给目标应用。",
+        "只负责组织、调度、可授权控制；不能假称已代替第三方应用完成业务。"
+      ],
+      "geometry": [
+        "底部默认居中；宽 640、最窄 320；输入/发送/语音/停止均按状态出现。",
+        "键盘唤出建议 Ctrl+Alt+Space，可配置；输入法组合期间不误发。"
+      ],
+      "relation": "G01 → 诺玛中枢 → 对应组件或目标应用 → 真实回执；敏感动作先 S04。",
+      "fallback": "S08"
+    },
+    "P01": {
+      "id": "P01",
+      "title": "诺玛人格与语音状态",
+      "source": "人格与声音",
+      "fields": [
+        "personaId",
+        "appearance",
+        "operation",
+        "affect",
+        "mute",
+        "dnd",
+        "currentRunId"
+      ],
+      "defaultSizeDip": [
+        80,
+        80
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "listening",
+        "speaking",
+        "acting",
+        "error",
+        "bright",
+        "curious",
+        "gentle",
+        "waiting",
+        "gentle-speaking"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            80,
+            80
+          ],
+          "png": "visual/P01-default.png",
+          "html": "source/P01-default.html"
+        },
+        "listening": {
+          "sizeDip": [
+            80,
+            80
+          ],
+          "png": "visual/P01-listening.png",
+          "html": "source/P01-listening.html"
+        },
+        "speaking": {
+          "sizeDip": [
+            80,
+            80
+          ],
+          "png": "visual/P01-speaking.png",
+          "html": "source/P01-speaking.html"
+        },
+        "acting": {
+          "sizeDip": [
+            80,
+            80
+          ],
+          "png": "visual/P01-acting.png",
+          "html": "source/P01-acting.html"
+        },
+        "error": {
+          "sizeDip": [
+            80,
+            80
+          ],
+          "png": "visual/P01-error.png",
+          "html": "source/P01-error.html"
+        },
+        "bright": {
+          "sizeDip": [
+            80,
+            80
+          ],
+          "png": "visual/P01-bright.png",
+          "html": "source/P01-bright.html"
+        },
+        "curious": {
+          "sizeDip": [
+            80,
+            80
+          ],
+          "png": "visual/P01-curious.png",
+          "html": "source/P01-curious.html"
+        },
+        "gentle": {
+          "sizeDip": [
+            80,
+            80
+          ],
+          "png": "visual/P01-gentle.png",
+          "html": "source/P01-gentle.html"
+        },
+        "waiting": {
+          "sizeDip": [
+            80,
+            80
+          ],
+          "png": "visual/P01-waiting.png",
+          "html": "source/P01-waiting.html"
+        },
+        "gentle-speaking": {
+          "sizeDip": [
+            80,
+            80
+          ],
+          "png": "visual/P01-gentle-speaking.png",
+          "html": "source/P01-gentle-speaking.html"
+        }
+      },
+      "actionIds": [
+        "voice.capture",
+        "voice.stop",
+        "voice.mute",
+        "voice.speak",
+        "agent.stop"
+      ],
+      "behavior": [
+        "唤醒后打开 G01；语音转写可编辑；主动发起交流受勿扰及隐私策略约束。",
+        "错误不得被情感动画掩盖，明确说明结果。",
+        "情感 calm/bright/curious/gentle 由独立状态表达；运行/授权/失败优先；情感不等同于用户情绪推断。"
+      ],
+      "geometry": [
+        "默认 80×80，紧凑 48×48；人物/光球不覆盖输入、确认或拖放区域。",
+        "安静、倾听、回应、执行、等待、失败；录音时有明确指示和停止入口。"
+      ],
+      "relation": "P01 与 G01、S05 共享语音通道；任务运行显示 C04；待授权使用 S04。",
+      "fallback": "S08"
+    },
+    "S01": {
+      "id": "S01",
+      "title": "系统状态",
+      "source": "Windows 状态",
+      "fields": [
+        "networkStatus",
+        "battery",
+        "volume",
+        "dnd",
+        "recording"
+      ],
+      "defaultSizeDip": [
+        240,
+        32
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "alternate"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            240,
+            32
+          ],
+          "png": "visual/S01-default.png",
+          "html": "source/S01-default.html"
+        },
+        "alternate": {
+          "sizeDip": [
+            344,
+            264
+          ],
+          "png": "visual/S01-alternate.png",
+          "html": "source/S01-alternate.html"
+        }
+      },
+      "actionIds": [
+        "system.volume",
+        "system.dnd",
+        "settings.update"
+      ],
+      "behavior": [
+        "“把声音调小”“开启勿扰”直接控制同一状态。",
+        "工作时背景减弱，用户固定背景不被覆盖。"
+      ],
+      "geometry": [
+        "S01 默认右上；S02 时钟 48、日期 14；环境可隐藏、固定、减少动态。",
+        "只显示真实状态；天气须实际接入。"
+      ],
+      "relation": "S01 为 P01/S05 提供勿扰与隐私状态；S02 随空间状态变化。",
+      "fallback": "S08"
+    },
+    "S02": {
+      "id": "S02",
+      "title": "时间与环境",
+      "source": "时钟与环境",
+      "fields": [
+        "time",
+        "timezone",
+        "date",
+        "environment",
+        "weatherSource",
+        "freshness"
+      ],
+      "defaultSizeDip": [
+        280,
+        100
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            280,
+            100
+          ],
+          "png": "visual/S02-default.png",
+          "html": "source/S02-default.html"
+        }
+      },
+      "actionIds": [
+        "settings.update",
+        "layout.dismiss"
+      ],
+      "behavior": [
+        "“把声音调小”“开启勿扰”直接控制同一状态。",
+        "工作时背景减弱，用户固定背景不被覆盖。"
+      ],
+      "geometry": [
+        "S01 默认右上；S02 时钟 48、日期 14；环境可隐藏、固定、减少动态。",
+        "只显示真实状态；天气须实际接入。"
+      ],
+      "relation": "S01 为 P01/S05 提供勿扰与隐私状态；S02 随空间状态变化。",
+      "fallback": "S08"
+    },
+    "S03": {
+      "id": "S03",
+      "title": "应用选择器",
+      "source": "应用与能力注册",
+      "fields": [
+        "query",
+        "installedApps",
+        "availableCapabilities"
+      ],
+      "defaultSizeDip": [
+        560,
+        420
+      ],
+      "variants": [
+        "default",
+        "hidden"
+      ],
+      "states": [
+        "default",
+        "alternate"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            560,
+            420
+          ],
+          "png": "visual/S03-default.png",
+          "html": "source/S03-default.html"
+        },
+        "alternate": {
+          "sizeDip": [
+            560,
+            420
+          ],
+          "png": "visual/S03-alternate.png",
+          "html": "source/S03-alternate.html"
+        }
+      },
+      "actionIds": [
+        "app.open",
+        "file.search",
+        "media.search"
+      ],
+      "behavior": [
+        "通过 G01 按需唤出；不设常驻快捷坞。",
+        "拒绝/关闭确认不得执行；权限拒绝走 S08。"
+      ],
+      "geometry": [
+        "选择器搜索高40、行56；退出即消失。确认面板内距24、按钮36。",
+        "确认必须展示对象、动作、数据范围、外发目的地或风险。"
+      ],
+      "relation": "G01 → S03 或 S04 → 真实动作 → 组件更新 / S07 或 S08。",
+      "fallback": "S08"
+    },
+    "S04": {
+      "id": "S04",
+      "title": "权限确认",
+      "source": "策略与授权",
+      "fields": [
+        "approvalId",
+        "actionId",
+        "recipient",
+        "scope",
+        "payloadPreview",
+        "risk",
+        "status"
+      ],
+      "defaultSizeDip": [
+        520,
+        280
+      ],
+      "variants": [
+        "default",
+        "hidden"
+      ],
+      "states": [
+        "default",
+        "send"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            520,
+            280
+          ],
+          "png": "visual/S04-default.png",
+          "html": "source/S04-default.html"
+        },
+        "send": {
+          "sizeDip": [
+            520,
+            280
+          ],
+          "png": "visual/S04-send.png",
+          "html": "source/S04-send.html"
+        }
+      },
+      "actionIds": [
+        "permission.decide",
+        "permission.request",
+        "action.dismiss"
+      ],
+      "behavior": [
+        "通过 G01 按需唤出；不设常驻快捷坞。",
+        "拒绝/关闭确认不得执行；权限拒绝走 S08。"
+      ],
+      "geometry": [
+        "选择器搜索高40、行56；退出即消失。确认面板内距24、按钮36。",
+        "确认必须展示对象、动作、数据范围、外发目的地或风险。"
+      ],
+      "relation": "G01 → S03 或 S04 → 真实动作 → 组件更新 / S07 或 S08。",
+      "fallback": "S08"
+    },
+    "S05": {
+      "id": "S05",
+      "title": "主动建议",
+      "source": "主动建议",
+      "fields": [
+        "suggestionId",
+        "reason",
+        "candidateActions",
+        "expiry",
+        "interruptPolicy"
+      ],
+      "defaultSizeDip": [
+        360,
+        160
+      ],
+      "variants": [
+        "default",
+        "hidden"
+      ],
+      "states": [
+        "default",
+        "narrate"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            360,
+            160
+          ],
+          "png": "visual/S05-default.png",
+          "html": "source/S05-default.html"
+        },
+        "narrate": {
+          "sizeDip": [
+            360,
+            160
+          ],
+          "png": "visual/S05-narrate.png",
+          "html": "source/S05-narrate.html"
+        }
+      },
+      "actionIds": [
+        "recommendation.accept",
+        "recommendation.dismiss",
+        "action.dismiss"
+      ],
+      "behavior": [
+        "用户可反馈“不再提示这类”；同类建议冷却。",
+        "不可逆动作不给虚假撤销；展示真实操作结果。"
+      ],
+      "geometry": [
+        "S05 一句理由 + 动作 + 拒绝；S07 反馈短文 + 撤销入口。",
+        "非关键提示可消退；确认和失败保持到处理。"
+      ],
+      "relation": "事件 → S05 候选 → 用户接受 → 执行回执 → S07（可逆）或 S08（失败）。",
+      "fallback": "S08"
+    },
+    "S06": {
+      "id": "S06",
+      "title": "产品设置",
+      "source": "本地设置 / 产品三级目录",
+      "fields": [
+        "sections",
+        "selectedSection",
+        "selectedSubsection",
+        "preferenceValues",
+        "permissionScopes",
+        "connections"
+      ],
+      "defaultSizeDip": [
+        760,
+        640
+      ],
+      "variants": [
+        "default",
+        "hidden"
+      ],
+      "states": [
+        "default",
+        "alternate"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            760,
+            640
+          ],
+          "png": "visual/S06-default.png",
+          "html": "source/S06-default.html"
+        },
+        "alternate": {
+          "sizeDip": [
+            760,
+            640
+          ],
+          "png": "visual/S06-alternate.png",
+          "html": "source/S06-alternate.html"
+        }
+      },
+      "actionIds": [
+        "settings.update",
+        "settings.pauseSensing",
+        "permission.revoke",
+        "permission.request"
+      ],
+      "behavior": [
+        "按需唤出，九类设置及三级子项以 product-information-architecture.json 为准。",
+        "用户可以撤销授权、暂停感知、禁用主动播报；不在设置内重做外部应用。"
+      ],
+      "geometry": [
+        "设置按需打开，分区带搜索；异常内嵌原组件。",
+        "异常显示原因、当前能力、下一步；禁止无限 loading。"
+      ],
+      "relation": "S06 → 配置/权限/适配器状态 → 桌面及全局交互；S08 提供降级。",
+      "fallback": "S08"
+    },
+    "S07": {
+      "id": "S07",
+      "title": "恢复提示",
+      "source": "回执与恢复",
+      "fields": [
+        "actionId",
+        "receipt",
+        "reversible",
+        "deadline",
+        "snapshotId"
+      ],
+      "defaultSizeDip": [
+        320,
+        144
+      ],
+      "variants": [
+        "default",
+        "hidden"
+      ],
+      "states": [
+        "default"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            320,
+            144
+          ],
+          "png": "visual/S07-default.png",
+          "html": "source/S07-default.html"
+        }
+      },
+      "actionIds": [
+        "action.undo",
+        "context.restore",
+        "action.dismiss"
+      ],
+      "behavior": [
+        "用户可反馈“不再提示这类”；同类建议冷却。",
+        "不可逆动作不给虚假撤销；展示真实操作结果。"
+      ],
+      "geometry": [
+        "S05 一句理由 + 动作 + 拒绝；S07 反馈短文 + 撤销入口。",
+        "非关键提示可消退；确认和失败保持到处理。"
+      ],
+      "relation": "事件 → S05 候选 → 用户接受 → 执行回执 → S07（可逆）或 S08（失败）。",
+      "fallback": "S08"
+    },
+    "S08": {
+      "id": "S08",
+      "title": "异常降级",
+      "source": "失败回执",
+      "fields": [
+        "actionId",
+        "errorCode",
+        "reason",
+        "fallback",
+        "partialEffects"
+      ],
+      "defaultSizeDip": [
+        344,
+        176
+      ],
+      "variants": [
+        "default",
+        "hidden"
+      ],
+      "states": [
+        "default"
+      ],
+      "renderedStates": {
+        "default": {
+          "sizeDip": [
+            344,
+            176
+          ],
+          "png": "visual/S08-default.png",
+          "html": "source/S08-default.html"
+        }
+      },
+      "actionIds": [
+        "action.retry",
+        "app.open",
+        "action.dismiss"
+      ],
+      "behavior": [
+        "用户可撤销权限、暂停感知、禁用主动播报；Agent 可导航但不绕授权。",
+        "第三方无搜索/控制能力时降级为原应用。"
+      ],
+      "geometry": [
+        "设置按需打开，分区带搜索；异常内嵌原组件。",
+        "异常显示原因、当前能力、下一步；禁止无限 loading。"
+      ],
+      "relation": "S06 配置影响所有组件；S08 接收失败回执并提供替代操作。",
+      "fallback": "inline_error"
+    }
+  }
+}
