@@ -1,0 +1,61 @@
+[
+  {
+    "wall": "lake",
+    "text": "clock",
+    "minimum_contrast_over_entire_bounds": 4.5,
+    "target": 3
+  },
+  {
+    "wall": "lake",
+    "text": "date",
+    "minimum_contrast_over_entire_bounds": 5.06,
+    "target": 4.5
+  },
+  {
+    "wall": "lake",
+    "text": "caption",
+    "minimum_contrast_over_entire_bounds": 5.05,
+    "target": 4.5
+  },
+  {
+    "wall": "bright",
+    "text": "clock",
+    "minimum_contrast_over_entire_bounds": 8.16,
+    "target": 3
+  },
+  {
+    "wall": "bright",
+    "text": "date",
+    "minimum_contrast_over_entire_bounds": 8.16,
+    "target": 4.5
+  },
+  {
+    "wall": "bright",
+    "text": "caption",
+    "minimum_contrast_over_entire_bounds": 8.16,
+    "target": 4.5
+  },
+  {
+    "wall": "dark",
+    "text": "clock",
+    "minimum_contrast_over_entire_bounds": 6.41,
+    "target": 3
+  },
+  {
+    "wall": "dark",
+    "text": "date",
+    "minimum_contrast_over_entire_bounds": 6.59,
+    "target": 4.5
+  },
+  {
+    "wall": "dark",
+    "text": "caption",
+    "minimum_contrast_over_entire_bounds": 6.58,
+    "target": 4.5
+  },
+  {
+    "text": "secondary text on worst-case panel background",
+    "ratio": 7.78,
+    "target": 4.5
+  }
+]

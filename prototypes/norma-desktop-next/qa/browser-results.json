@@ -1,0 +1,69 @@
+{
+  "results": [
+    {
+      "name": "默认私人桌面无主应用、音乐、提醒",
+      "status": "passed"
+    },
+    {
+      "name": "快捷键、检索、Enter 执行共享状态",
+      "status": "passed"
+    },
+    {
+      "name": "Playwright 点击至 DOM 反馈 ms（含自动化开销）",
+      "value": 38
+    },
+    {
+      "name": "音乐直接操作低延迟",
+      "status": "passed"
+    },
+    {
+      "name": "音乐三态、进度与音量",
+      "status": "passed"
+    },
+    {
+      "name": "拖动、固定、键盘移动与边界约束",
+      "status": "passed"
+    },
+    {
+      "name": "关闭组件后不因播放状态自动重现",
+      "status": "passed"
+    },
+    {
+      "name": "事件提醒三态与拒绝后不再出现",
+      "status": "passed"
+    },
+    {
+      "name": "勿扰与音乐活动独立，历史可读",
+      "status": "passed"
+    },
+    {
+      "name": "设置目录、持久化与焦点返回",
+      "status": "passed"
+    },
+    {
+      "name": "无匹配和输入法组合不会误执行",
+      "status": "passed"
+    },
+    {
+      "name": "不同屏幕、明暗和复杂纹理实渲染",
+      "status": "passed"
+    },
+    {
+      "name": "业务状态保留形态，失败可重试",
+      "status": "passed"
+    },
+    {
+      "name": "提醒超时归档，勿扰静默接收",
+      "status": "passed"
+    },
+    {
+      "name": "独立人格视觉可隐藏，入口仍保留",
+      "status": "passed"
+    },
+    {
+      "name": "无运行时错误",
+      "status": "passed"
+    }
+  ],
+  "errors": []
+}
